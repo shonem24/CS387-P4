@@ -13,10 +13,11 @@ public final class ContentPlacer {
         for (Segment segment : segments) {
             Random random = new Random(segment.detailSeed());
             switch (segment.kind()) {
+                case ENEMY -> enemies(map, segment, config.difficulty(), random);
                 case COINS -> coins(map, segment.x()+3, 5, 11);
                 case BLOCKS -> blocks(map, segment, random);
-                case ENEMY -> enemies(map, segment, config.difficulty(), random);
-                default -> { }
+                case GAP -> coins(map, segment.x()+4, segment.size(), 10);
+                case OBSTACLE, STAIRS -> coins(map, segment.x()+5, 2, 9);
             }
         }
     }
