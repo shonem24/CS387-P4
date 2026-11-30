@@ -15,6 +15,7 @@ public final class TerrainBuilder {
             switch (s.kind()) {
                 case GAP -> gap(map, s.x()+4, s.size());
                 case OBSTACLE -> obstacle(map, s.x()+5, s.size());
+                case STAIRS -> stairs(map, s.x()+4, s.size());
                 default -> { }
             }
         }
@@ -31,5 +32,11 @@ public final class TerrainBuilder {
             for (int y = TileMap.FLOOR-height; y < TileMap.FLOOR; y++) map.set(i, y, '#');
         map.reserve(x-3, x+5);
     }
-
+    private void stairs(TileMap map, int x, int peak) {
+        for (int i = 0; i < peak*2; i++) {
+            int height = Math.min(i+1, peak*2-i);
+            for (int y = TileMap.FLOOR-height; y < TileMap.FLOOR; y++) map.set(x+i, y, '#');
+        }
+        map.reserve(x-3, x+peak*2+3);
+    }
 }
