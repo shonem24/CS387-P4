@@ -23,7 +23,8 @@ public final class ProjectTests {
         check(rejected, name);
     }
     public static void main(String[] args) throws Exception {
-        planning(); terrain(); content();
+        planning(); terrain(); content(); validation();
+        if (args.length > 0 && args[0].equals("--engine")) engine();
         System.out.println("PASS: "+checks+" checks");
     }
     private static void planning() {
@@ -70,5 +71,36 @@ public final class ProjectTests {
         new ContentPlacer().populate(reserved,config,segments);
         check(Metrics.of(reserved.text()).enemies()==0, "Reserved terrain excludes enemies");
     }
+    private static void validation() throws Exception {
+        StructureValidator validator = new StructureValidator();
+        String flat = new TerrainBuilder().build(new Config(0,Config.Difficulty.EASY,150),List.of()).text();
+        check(validator.check(flat).isEmpty(), "Flat fixture valid");
+        check(!validator.check(flat.replace('M','-')).isEmpty(), "Reject missing start");
+        check(!validator.check(flat.replace('F','M')).isEmpty(), "Reject duplicate start");
+        check(!validator.check(flat.replaceFirst("-","z")).isEmpty(), "Reject unsupported tile");
+        check(!validator.check(flat.substring(1)).isEmpty(), "Reject ragged map");
+        char[] impossible = flat.toCharArray();
+        for (int x=30;x<40;x++) for(int y=14;y<16;y++) impossible[y*151+x]='-';
+        check(!validator.check(new String(impossible)).isEmpty(), "Reject impossible ten tile gap");
+        for(int mask=0; mask<32; mask++) check(Trace.encode(Trace.decode(mask))==mask,"Action mask round trip");
+        Path traceFile=Files.createTempFile("jselh-test-", ".trace");
+        try {
+            new Trace(Trace.hash(flat),List.of(1,2,3)).write(traceFile);
+            check(Trace.read(traceFile,flat).masks().equals(List.of(1,2,3)),"Trace persistence");
+            boolean mismatch=false;
+            try { Trace.read(traceFile,flat.replaceFirst("-","o")); } catch(IllegalArgumentException e) {mismatch=true;}
+            check(mismatch,"Reject trace hash mismatch");
+        } finally {Files.deleteIfExists(traceFile);}
+    }
 
+    private static void engine() throws Exception {
+        String map=new LevelGenerator().generate(new Config(42,Config.Difficulty.HARD,150));
+        Playtester tester=new Playtester();
+        Playtester.Run result=tester.test(map);
+        check(result.won(),"Engine smoke WIN");
+        tester.replay(map,result.trace());
+        check(!result.trace().masks().isEmpty(),"Recorded winning actions");
+        Path evidence=Path.of("experiments/corpus");
+        if(Files.exists(evidence.resolve("manifest.csv"))) check(new Experiments().verify(Path.of("levels/JSELH"),evidence)==24,"24 corpus replays");
+    }
 }
