@@ -23,7 +23,7 @@ public final class ProjectTests {
         check(rejected, name);
     }
     public static void main(String[] args) throws Exception {
-        planning(); terrain();
+        planning(); terrain(); content();
         System.out.println("PASS: "+checks+" checks");
     }
     private static void planning() {
@@ -57,8 +57,18 @@ public final class ProjectTests {
         check(map.reserved(13) && map.reserved(21), "Gap approach reserved");
         rejects(() -> map.set(150,0,'X'), "Out of range writes fail");
     }
-
-
-
+    private static void content() {
+        Config config = new Config(7,Config.Difficulty.HARD,150);
+        List<Segment> segments = List.of(new Segment(12,12,Kind.ENEMY,1,7),new Segment(36,12,Kind.BLOCKS,1,7));
+        TileMap map = new TerrainBuilder().build(config,segments);
+        new ContentPlacer().populate(map,config,segments);
+        check(Metrics.of(map.text()).enemies()==2, "Hard enemy count");
+        check(Metrics.of(map.text()).coins()==6, "Reward patterns");
+        check("@!".indexOf(map.get(41,10))>=0, "Question block placement");
+        TileMap reserved = new TerrainBuilder().build(config,segments);
+        reserved.reserve(12,24);
+        new ContentPlacer().populate(reserved,config,segments);
+        check(Metrics.of(reserved.text()).enemies()==0, "Reserved terrain excludes enemies");
+    }
 
 }
