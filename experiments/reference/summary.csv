@@ -1,0 +1,4 @@
+difficulty,candidates,trials,wins,win_rate,structural_rate,mean_completion,mean_gaps,mean_gap_tiles,mean_enemies,mean_coins,mean_hazard_density,mean_pairwise_tile_distance,unique_maps,mean_millis
+easy,20,60,60,1.0,1.0,1.0,0.9,0.9,1.65,16.95,0.0169999995,0.01657236842105263,20,574.8833333333333
+medium,20,60,60,1.0,1.0,1.0,1.35,2.05,1.25,17.4,0.0220000005,0.02431140350877193,20,574.6333333333333
+hard,20,60,60,1.0,1.0,1.0,1.3,2.65,3.6,19.45,0.0416666685,0.03031798245614035,20,574.7333333333333

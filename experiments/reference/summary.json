@@ -1,0 +1,53 @@
+[
+  {
+    "difficulty": "easy",
+    "candidates": 20,
+    "trials": 60,
+    "wins": 60,
+    "win_rate": 1.0,
+    "structural_rate": 1.0,
+    "mean_completion": 1.0,
+    "mean_gaps": 0.9,
+    "mean_gap_tiles": 0.9,
+    "mean_enemies": 1.65,
+    "mean_coins": 16.95,
+    "mean_hazard_density": 0.0169999995,
+    "mean_pairwise_tile_distance": 0.01657236842105263,
+    "unique_maps": 20,
+    "mean_millis": 574.8833333333333
+  },
+  {
+    "difficulty": "medium",
+    "candidates": 20,
+    "trials": 60,
+    "wins": 60,
+    "win_rate": 1.0,
+    "structural_rate": 1.0,
+    "mean_completion": 1.0,
+    "mean_gaps": 1.35,
+    "mean_gap_tiles": 2.05,
+    "mean_enemies": 1.25,
+    "mean_coins": 17.4,
+    "mean_hazard_density": 0.0220000005,
+    "mean_pairwise_tile_distance": 0.02431140350877193,
+    "unique_maps": 20,
+    "mean_millis": 574.6333333333333
+  },
+  {
+    "difficulty": "hard",
+    "candidates": 20,
+    "trials": 60,
+    "wins": 60,
+    "win_rate": 1.0,
+    "structural_rate": 1.0,
+    "mean_completion": 1.0,
+    "mean_gaps": 1.3,
+    "mean_gap_tiles": 2.65,
+    "mean_enemies": 3.6,
+    "mean_coins": 19.45,
+    "mean_hazard_density": 0.0416666685,
+    "mean_pairwise_tile_distance": 0.03031798245614035,
+    "unique_maps": 20,
+    "mean_millis": 574.7333333333333
+  }
+]

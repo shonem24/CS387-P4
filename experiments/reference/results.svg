@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+<rect width="960" height="480" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#14283b}</style>
+<text x="50" y="42" font-size="26">Fixed-seed candidate evaluation</text>
+<text x="50" y="75" font-size="16">60 maps, 3 A* trials each. Structural metrics use each map once.</text>
+<text x="50" y="140" font-size="20">Easy</text>
+<rect x="170" y="116" width="340.00" height="30" fill="#168477"/>
+<text x="530" y="140" font-size="18">60/60 wins</text>
+<text x="700" y="140" font-size="18">0.90 gap tiles/map</text>
+<text x="50" y="240" font-size="20">Medium</text>
+<rect x="170" y="216" width="340.00" height="30" fill="#168477"/>
+<text x="530" y="240" font-size="18">60/60 wins</text>
+<text x="700" y="240" font-size="18">2.05 gap tiles/map</text>
+<text x="50" y="340" font-size="20">Hard</text>
+<rect x="170" y="316" width="340.00" height="30" fill="#168477"/>
+<text x="530" y="340" font-size="18">60/60 wins</text>
+<text x="700" y="340" font-size="18">2.65 gap tiles/map</text>
+<text x="50" y="450" font-size="15">Agent success demonstrates a route. It does not measure human fairness or enjoyment.</text>
+</svg>

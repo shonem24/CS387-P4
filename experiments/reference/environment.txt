@@ -1,0 +1,10 @@
+generator=JSELH-1
+java=17.0.20.1
+os=Mac OS X aarch64
+agent=agents.robinBaumgarten.Agent
+agent_budget_ms=40
+game_seconds=200
+mario_state=0
+visuals=false
+seeds=0..19
+trials=3
