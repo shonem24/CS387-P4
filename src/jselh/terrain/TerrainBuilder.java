@@ -14,6 +14,7 @@ public final class TerrainBuilder {
         for (Segment s : segments) {
             switch (s.kind()) {
                 case GAP -> gap(map, s.x()+4, s.size());
+                case OBSTACLE -> obstacle(map, s.x()+5, s.size());
                 default -> { }
             }
         }
@@ -25,6 +26,10 @@ public final class TerrainBuilder {
             for (int y = TileMap.FLOOR; y < TileMap.HEIGHT; y++) map.set(i, y, '-');
         map.reserve(x-4, x+width+4);
     }
-
+    private void obstacle(TileMap map, int x, int height) {
+        for (int i = x; i < x+2; i++)
+            for (int y = TileMap.FLOOR-height; y < TileMap.FLOOR; y++) map.set(i, y, '#');
+        map.reserve(x-3, x+5);
+    }
 
 }
