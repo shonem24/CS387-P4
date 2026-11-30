@@ -23,7 +23,7 @@ public final class ProjectTests {
         check(rejected, name);
     }
     public static void main(String[] args) throws Exception {
-        planning(); terrain(); content(); validation();
+        planning(); terrain(); content(); validation(); tooling();
         if (args.length > 0 && args[0].equals("--engine")) engine();
         System.out.println("PASS: "+checks+" checks");
     }
@@ -92,7 +92,14 @@ public final class ProjectTests {
             check(mismatch,"Reject trace hash mismatch");
         } finally {Files.deleteIfExists(traceFile);}
     }
-
+    private static void tooling() {
+        String flat = new TerrainBuilder().build(new Config(0,Config.Difficulty.EASY,150),List.of()).text();
+        check(Metrics.of(flat).hazardDensity()==0,"Flat hazard metric");
+        check(Metrics.distance(flat,flat)==0,"Identical layout distance");
+        String changed=flat.replaceFirst("-","o");
+        check(Math.abs(Metrics.distance(flat,changed)-1.0/2400)<1e-10,"One tile distance normalization");
+        rejects(() -> Metrics.distance(flat,""),"Incompatible distance input");
+    }
     private static void engine() throws Exception {
         String map=new LevelGenerator().generate(new Config(42,Config.Difficulty.HARD,150));
         Playtester tester=new Playtester();
