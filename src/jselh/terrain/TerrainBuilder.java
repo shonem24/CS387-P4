@@ -13,13 +13,18 @@ public final class TerrainBuilder {
         map.reserve(0, 12); map.reserve(map.width()-12, map.width());
         for (Segment s : segments) {
             switch (s.kind()) {
+                case GAP -> gap(map, s.x()+4, s.size());
                 default -> { }
             }
         }
         map.set(2, 13, 'M'); map.set(map.width()-3, 13, 'F');
         return map;
     }
-
+    private void gap(TileMap map, int x, int width) {
+        for (int i = x; i < x+width; i++)
+            for (int y = TileMap.FLOOR; y < TileMap.HEIGHT; y++) map.set(i, y, '-');
+        map.reserve(x-4, x+width+4);
+    }
 
 
 }
