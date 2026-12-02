@@ -1,5 +1,6 @@
 # JSELH - Procedural Mario Level Generation
-REPORT LINK: https://docs.google.com/document/d/1GtftFes9dH-YQ6HjCxRwsQqeB4q8dA7HsHfD1Jmk3-Q/edit?usp=sharing
+DOC REPORT LINK: https://docs.google.com/document/d/1GtftFes9dH-YQ6HjCxRwsQqeB4q8dA7HsHfD1Jmk3-Q/edit?usp=sharing
+Report: [Report.pdf](Report.pdf)
 
 CS 611/387: Game AI, Project 4. Team: **Logan Voravong, Eliazar Suntono, Shone Mathew, Joseph, Hugo**.
 
